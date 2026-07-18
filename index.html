@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06070d">
+<title>untuk kamu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader">
+    <span class="preloader__text">membuka kenangan</span>
+  </div>
+
+  <!-- ============ BACKGROUND LAYERS (bintang + partikel) ============ -->
+  <canvas id="starCanvas" aria-hidden="true"></canvas>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- ============ FIXED UI ============ -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Putar musik latar" aria-pressed="false">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/musik/lagu-kalian.mp3" type="audio/mpeg">
+  </audio>
+
+  <main id="top">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="scene scene--hero" id="hero">
+      <div class="hero-inner">
+        <span class="badge" data-reveal><i class="badge__dot"></i>1 pesan baru</span>
+        <h1 class="hero-title" id="heroTitle">Selamat Ulang Tahun.</h1>
+        <p class="hero-sub" data-reveal>ini bukan sekadar ucapan. ini perjalanan kita.</p>
+        <div class="scroll-cue" data-reveal>
+          <span>gulir untuk membuka</span>
+          <span class="scroll-cue__arrow">↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. CONNECTING TO DISCORD ============ -->
+    <section class="scene scene--connect" id="connect">
+      <span class="kicker" data-reveal>01 · malam yang random itu</span>
+
+      <div class="connect-card glass" data-reveal>
+        <div class="connect-signal">
+          <span class="signal-dot signal-dot--a"></span>
+          <span class="signal-line"><span class="signal-pulse"></span></span>
+          <span class="signal-dot signal-dot--b"></span>
+        </div>
+        <p class="connect-status" id="connectStatus">menghubungkan…</p>
+        <div class="waveform" id="waveform" hidden>
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <p class="connect-caption" data-reveal>sebuah random voice channel di Discord.<br>nggak direncanakan sama sekali.</p>
+    </section>
+
+    <!-- ============ 3. AWAL AKU BERTEMU DENGANMU ============ -->
+    <section class="scene scene--meet" id="meet">
+      <span class="kicker" data-reveal>02 · awal aku bertemu denganmu</span>
+      <h2 class="scene-heading" data-reveal>Awal Aku Bertemu Denganmu</h2>
+
+      <div class="prose-stack" data-reveal data-stagger>
+        <p>Suatu hari, aku iseng masuk ke sebuah voice channel asing di Discord.</p>
+        <p>Di sana, kita ketemu — lalu mulai main <em>Blazing 8s</em> bareng.</p>
+        <p>Awalnya biasa aja. Cuma obrolan singkat sambil main game.</p>
+        <p>Tapi entah kenapa, obrolan itu nggak pernah benar-benar selesai.</p>
+        <p>Kita mulai sering ngobrol. Sering voice call.</p>
+        <p class="prose-stack__last">Sampai akhirnya, kamu jadi seseorang yang sangat berarti buatku.</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. MOMEN BLAZING 8S (signature) ============ -->
+    <section class="scene scene--game" id="game">
+      <span class="kicker" data-reveal>03 · momen yang selalu kuingat</span>
+      <h2 class="scene-heading" data-reveal>Waktu Itu, di Blazing 8s</h2>
+      <p class="scene-sub" data-reveal>ini dia. momen favoritku.</p>
+
+      <blockquote class="bubble" data-reveal>Mau warna apa?</blockquote>
+      <p class="bubble-caption" data-reveal>kamu bilang itu pede banget — kayak udah pasti menang.</p>
+
+      <div class="game-stage" data-reveal>
+        <div class="hand hand--a">
+          <span class="pcard"><img src="assets/images/card-a1.png" alt="Kartu A1"></span>
+          <span class="pcard"><img src="assets/images/card-a2.png" alt="Kartu A2"></span>
+          <span class="pcard"><img src="assets/images/card-a3.png" alt="Kartu A3"></span>
+          <span class="pcard"><img src="assets/images/card-a4.png" alt="Kartu A4"></span>
+          <span class="pcard pcard--special"><img src="assets/images/card-a-special.png" alt="Kartu Khusus A"></span>
+        </div>
+
+        <button class="swap-btn" id="swapBtn" type="button">
+          <span class="swap-btn__icon">→</span>
+          <span class="swap-btn__label">lanjut</span>
+        </button>
+
+        <div class="hand hand--b">
+          <span class="pcard"><img src="assets/images/card-b1.png" alt="Kartu B1"></span>
+          <span class="pcard"><img src="assets/images/card-b2.png" alt="Kartu B2"></span>
+        </div>
+      </div>
+      <p class="game-hint" id="gameHint" data-reveal>klik lanjut untuk lempar kartu</p>
+
+      <div class="game-result" id="gameResult">
+        <p class="game-result__win">Dan… aku yang menang.</p>
+        <p class="game-result__reflect">Yang bikin momen itu spesial bukan karena aku menang. Tapi karena sampai sekarang, aku masih inget momen kecil itu — dan selalu ketawa kalau inget lagi.</p>
+      </div>
+    </section>
+
+    <!-- ============ 5. YANG AKU SUKA DARINYA ============ -->
+    <section class="scene scene--love" id="love">
+      <span class="kicker" data-reveal>04 · yang aku suka darimu</span>
+      <h2 class="scene-heading" data-reveal>Kalau Ditanya Kenapa…</h2>
+      <p class="scene-sub" data-reveal>ini beberapa alasannya. daftarnya sebenarnya jauh lebih panjang.</p>
+
+      <div class="trait-flow" data-reveal data-stagger>
+        <span class="trait-item">Suaramu</span><span class="trait-sep">·</span>
+        <span class="trait-item">obrolan kita</span><span class="trait-sep">·</span>
+        <span class="trait-item">senyummu</span><span class="trait-sep">·</span>
+        <span class="trait-item">caramu memahami sudut pandang orang lain</span><span class="trait-sep">·</span>
+        <span class="trait-item">matamu</span><span class="trait-sep">·</span>
+        <span class="trait-item">pipimu</span><span class="trait-sep">·</span>
+        <span class="trait-item">bibirmu</span><span class="trait-sep">·</span>
+        <span class="trait-item">caramu yang selalu berusaha</span><span class="trait-sep">·</span>
+        <span class="trait-item">sifatmu yang terbuka</span><span class="trait-sep">·</span>
+        <span class="trait-item">dan sifat manjamu.</span>
+      </div>
+    </section>
+
+    <!-- ============ 6. HARAPAN MASA DEPAN ============ -->
+    <section class="scene scene--future" id="future">
+      <span class="kicker" data-reveal>05 · suatu hari nanti</span>
+      <h2 class="scene-heading" data-reveal>Yang Ingin Aku Lakukan Bersamamu</h2>
+      <p class="scene-sub" data-reveal>bukan cuma harapan. ini daftar kecil yang masih aku tunggu waktunya.</p>
+
+      <ol class="hope-list" data-reveal data-stagger>
+        <li class="hope-item"><span class="hope-num">01</span><span class="hope-text">Main game bareng, lagi dan lagi</span></li>
+        <li class="hope-item"><span class="hope-num">02</span><span class="hope-text">Makan bareng</span></li>
+        <li class="hope-item"><span class="hope-num">03</span><span class="hope-text">Jalan-jalan bareng</span></li>
+        <li class="hope-item"><span class="hope-num">04</span><span class="hope-text">Meluk kamu</span></li>
+        <li class="hope-item"><span class="hope-num">05</span><span class="hope-text">Cium kamu</span></li>
+      </ol>
+    </section>
+
+    <!-- ============ 7. SURAT ULANG TAHUN ============ -->
+    <section class="scene scene--letter" id="letter">
+      <span class="kicker" data-reveal>06 · untukmu</span>
+      <h2 class="scene-heading" data-reveal>Sebuah Surat</h2>
+
+      <div class="letter-card glass">
+        <p class="letter-line">Selamat ulang tahun sayang.</p>
+        <p class="letter-line">Sebenarnya aku sudah menyiapkan website ini untuk dikirim malam ini.</p>
+        <p class="letter-line">Tapi ternyata aku salah melihat kalender.</p>
+        <p class="letter-line">Yang paling aku inginkan sebenarnya bukan mengucapkannya lewat Discord.</p>
+        <p class="letter-line">Aku ingin suatu hari nanti bisa mengucapkannya langsung di depanmu.</p>
+        <p class="letter-line">Tapi untuk sekarang, ini yang bisa aku berikan.</p>
+        <p class="letter-line">Semoga sidangnya berjalan lancar.</p>
+        <p class="letter-line">Terima kasih sudah hadir di hidupku.</p>
+        <p class="letter-line letter-line--emphasis">Aku sayang kamu.</p>
+      </div>
+    </section>
+
+    <!-- ============ 8. ENDING ============ -->
+    <section class="scene scene--ending" id="ending">
+      <span class="kicker" data-reveal>07</span>
+      <h2 class="ending-title" data-reveal>Aku Sayang Kamu.</h2>
+      <p class="ending-sub" data-reveal>selamat ulang tahun, sekali lagi.</p>
+      <p class="ending-note" data-reveal>makasih udah baca sampai sini. dan makasih udah jadi bagian dari cerita ini.</p>
+      <a href="#top" class="replay" data-reveal>↑ mulai dari awal lagi</a>
+      <p class="signature" data-reveal>dari aku, untukmu.</p>
+    </section>
+
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
